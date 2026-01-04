@@ -1,0 +1,42 @@
+/* ================================
+   4. ABA: CONFIGURAÇÕES (SETTINGS)
+   V2.1 - Adicionado animações do tema Matrix
+   ================================ */
+
+.settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Animação de entrada para os cards de configuração */
+#settings .card {
+  opacity: 0;
+  animation: fadeIn 0.5s ease forwards;
+}
+#settings .card:nth-child(1) { animation-delay: 0.1s; }
+#settings .card:nth-child(2) { animation-delay: 0.2s; }
+#settings .card:nth-child(3) { animation-delay: 0.3s; }
+#settings .card:nth-child(4) { animation-delay: 0.4s; }
+
+/* ================================== */
+/* === ANIMAÇÕES TEMA MATRIX (Req 5) === */
+/* ================================== */
+
+/* ✅ CORREÇÃO: Combina fadeIn + pulso para o tema Matrix */
+body[data-theme="matrix-cyber"] #settings .card {
+  animation: fadeIn 0.5s ease forwards,
+             matrixEnergyPulse 4s infinite ease-in-out;
+}
+/* ✅ CORREÇÃO: Combina as animações no hover */
+body[data-theme="matrix-cyber"] #settings .card:hover {
+    border-color: var(--accent-cyber); /* Cor inicial */
+    animation: fadeIn 0.5s ease forwards,
+               matrixEnergyPulse 2s infinite ease-in-out,
+               matrixColorShift 10s infinite linear;
+}
+
+/* (Nota: Os títulos 'h3' e ícones 'i' dentro destes cards 
+   já são animados pela regra global em _components.css,
+   então não precisamos redeclará-los aqui.)
+*/

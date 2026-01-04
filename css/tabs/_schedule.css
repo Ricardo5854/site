@@ -1,0 +1,445 @@
+/* ================================
+   4. ABA: CRONOGRAMA (SCHEDULE)
+   V6.0 - ADICIONADO ESTILOS DO CALENDÁRIO MENSAL
+   ================================ */
+
+.week-navigator {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  padding: 1rem;
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  /* Garante que os botões injetados por JS funcionem */
+  min-height: 76px; 
+}
+
+.week-navigator h3 {
+  font-size: 1.25rem;
+  color: var(--accent-cyber);
+  margin: 0;
+  min-width: 250px; /* Evita que o layout pule ao trocar de texto */
+  text-align: center;
+  text-transform: capitalize; /* Para o nome do mês */
+}
+
+/* Garante que botões injetados tenham o estilo correto */
+.week-navigator .btn-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: var(--border-primary);
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.week-navigator .btn-icon:hover {
+  background: var(--accent-cyber);
+  color: var(--bg-primary);
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-2px);
+}
+
+
+/* === VISUALIZAÇÃO SEMANAL (GRID) === */
+
+.schedule-grid {
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  overflow-x: auto;
+  border: var(--border-secondary);
+}
+.schedule-grid-content {
+  display: grid;
+  /* 80px para hora + 7 dias (mínimo 120px) */
+  grid-template-columns: 80px repeat(7, minmax(120px, 1fr));
+  min-width: 920px;
+}
+
+.schedule-header {
+  background: var(--bg-tertiary);
+  border-bottom: var(--border-primary);
+  display: contents;
+}
+
+.schedule-time-header {
+  padding: 1rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  border-right: var(--border-secondary);
+  position: sticky;
+  left: 0;
+  background: var(--bg-tertiary);
+  z-index: 0;
+}
+
+.schedule-day-header {
+  padding: 1rem;
+  text-align: center;
+  border-right: var(--border-secondary);
+  position: sticky;
+  top: 0;
+  background: var(--bg-tertiary);
+  z-index: 0;
+}
+
+.schedule-day-header.today {
+  background: rgba(0, 255, 136, 0.1);
+}
+
+.day-name {
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.day-date {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--accent-cyber);
+}
+
+.schedule-row {
+  border-bottom: 1px solid rgba(161, 161, 170, 0.05);
+  min-height: 60px;
+  display: contents;
+}
+
+.schedule-time {
+  padding: 1rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  border-right: var(--border-secondary);
+  display: flex;
+  align-items: center;
+  position: sticky;
+  left: 0;
+  background: var(--bg-secondary);
+  z-index: 0;
+}
+
+.schedule-cell {
+  padding: 0.5rem;
+  border-right: var(--border-secondary);
+  min-height: 60px;
+  position: relative;
+  transition: background var(--transition-fast);
+}
+
+.schedule-cell:hover {
+  background: rgba(0, 255, 136, 0.05);
+}
+
+.schedule-task {
+  background: var(--bg-tertiary);
+  border-left: 3px solid var(--accent-cyber);
+  border-radius: 6px;
+  padding: 0.5rem;
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  opacity: 0;
+  animation: fadeIn 0.3s ease forwards;
+}
+
+.schedule-task:hover {
+  transform: translateX(2px);
+  box-shadow: var(--shadow-md);
+}
+
+.schedule-task.priority-high {
+  border-left-color: var(--accent-red);
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.schedule-task.priority-medium {
+  border-left-color: var(--accent-orange);
+  background: rgba(245, 158, 11, 0.1);
+}
+
+.schedule-task.priority-low {
+  border-left-color: var(--accent-blue);
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.task-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.task-time {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+
+/* === TEMPLATES DE ROTINA === */
+
+.templates-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.template-card {
+  background: var(--bg-tertiary);
+  border: var(--border-secondary);
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  position: relative;
+  opacity: 0;
+  animation: fadeIn 0.5s ease forwards;
+}
+
+.template-card:hover {
+  border-color: var(--border-primary);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-glow);
+}
+
+.template-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  color: white;
+}
+
+.template-icon.intensive {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ff4444 100%);
+}
+
+.template-icon.moderate {
+  background: var(--gradient-cyber);
+  color: var(--bg-primary);
+}
+
+.template-icon.light {
+  background: var(--gradient-purple);
+}
+
+.template-icon.custom {
+  background: var(--gradient-dark);
+  border: var(--border-primary);
+}
+
+.template-card h4 {
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.template-card p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.template-tag {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  background: var(--accent-cyber);
+  color: var(--bg-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 12px;
+}
+
+/* ================================== */
+/* === NOVOS ESTILOS: CALENDÁRIO MENSAL === */
+/* ================================== */
+
+.monthly-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border: var(--border-secondary);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-secondary);
+}
+
+.month-day-header {
+  text-align: center;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding: 0.75rem 0.5rem;
+  background: var(--bg-tertiary);
+  border-bottom: var(--border-primary);
+  font-size: 0.85rem;
+}
+
+.month-day-cell {
+  min-height: 120px;
+  border-bottom: 1px solid var(--border-secondary);
+  border-right: 1px solid var(--border-secondary);
+  padding: 0.5rem;
+  transition: background var(--transition-fast);
+  cursor: pointer;
+}
+.month-day-cell:hover {
+  background: var(--bg-hover);
+}
+
+/* Remove borda direita da última coluna */
+.month-day-cell:nth-child(7n),
+.month-day-header:nth-child(7) {
+  border-right: none;
+}
+/* Remove borda inferior da última linha (estimativa) */
+.month-day-cell:nth-child(n+36) { border-bottom: none; }
+.month-day-cell:nth-child(n+29):nth-child(-n+35) {
+   /* Seletor complexo para a 5a linha (caso haja 6 linhas) */
+}
+
+
+.month-day-cell.padding {
+  background: var(--bg-primary);
+  opacity: 0.5;
+  cursor: default;
+}
+.month-day-cell.padding .month-day-number {
+  color: var(--text-dimmed);
+}
+
+.month-day-cell.today {
+  background: rgba(0, 255, 136, 0.05);
+}
+.month-day-cell.today .month-day-number {
+  color: var(--accent-cyber);
+  font-weight: 700;
+}
+
+.month-day-number {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.month-task-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 80px; /* Altura máxima para tarefas */
+  overflow-y: auto;
+}
+/* Scrollbar fina para a lista de tarefas */
+.month-task-list::-webkit-scrollbar {
+  width: 4px;
+}
+.month-task-list::-webkit-scrollbar-thumb {
+  background: var(--text-dimmed);
+}
+
+.month-task-item {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--bg-tertiary);
+  padding: 3px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-left: 3px solid var(--accent-cyber);
+}
+.month-task-item.priority-high {
+  border-left-color: var(--accent-red);
+}
+.month-task-item.priority-medium {
+  border-left-color: var(--accent-orange);
+}
+.month-task-item.priority-low {
+  border-left-color: var(--accent-blue);
+}
+
+
+/* ================================== */
+/* === ANIMAÇÕES TEMA MATRIX (Req 5) === */
+/* ================================== */
+
+/* Anima o navegador da semana/mês */
+body[data-theme="matrix-cyber"] .week-navigator {
+  animation: matrixEnergyPulse 4s infinite ease-in-out;
+}
+body[data-theme="matrix-cyber"] .week-navigator h3 {
+  animation: matrixColorShift 10s infinite linear;
+}
+
+/* Anima o grid do calendário semanal */
+body[data-theme="matrix-cyber"] .schedule-grid {
+  animation: matrixEnergyPulse 4s infinite ease-in-out;
+}
+body[data-theme="matrix-cyber"] .day-date {
+  animation: matrixColorShift 10s infinite linear;
+}
+body[data-theme="matrix-cyber"] .schedule-task {
+  animation: fadeIn 0.3s ease forwards,
+    matrixColorShift 10s infinite linear;
+}
+body[data-theme="matrix-cyber"] .schedule-task:hover {
+  border-left-color: var(--accent-cyber);
+  animation: fadeIn 0.3s ease forwards,
+             matrixColorShift 10s infinite linear;
+}
+
+/* Anima o grid do calendário MENSAL */
+body[data-theme="matrix-cyber"] .monthly-calendar-grid {
+  animation: matrixEnergyPulse 4s infinite ease-in-out;
+  border-color: var(--border-primary);
+}
+body[data-theme="matrix-cyber"] .month-day-cell {
+  border-color: rgba(0, 255, 136, 0.1);
+}
+body[data-theme="matrix-cyber"] .month-day-cell.today .month-day-number {
+  animation: matrixColorShift 10s infinite linear;
+}
+body[data-theme="matrix-cyber"] .month-task-item {
+  animation: matrixColorShift 10s infinite linear;
+}
+
+
+/* Anima os cards de template */
+body[data-theme="matrix-cyber"] .template-card {
+  animation: fadeIn 0.5s ease forwards,
+             matrixEnergyPulse 4s infinite ease-in-out;
+}
+body[data-theme="matrix-cyber"] .template-card:hover {
+  border-color: var(--accent-cyber);
+  animation: fadeIn 0.5s ease forwards,
+             matrixEnergyPulse 2s infinite ease-in-out,
+             matrixColorShift 10s infinite linear;
+}
+body[data-theme="matrix-cyber"] .template-tag {
+  animation: matrixColorShift 10s infinite linear;
+}
+
+/* ================================== */
+/* === CORREÇÃO DE VAZAMENTO DE ABA === */
+/* ================================== */
+.tab-content:not(.active) .schedule-time-header,
+.tab-content:not(.active) .schedule-day-header,
+.tab-content:not(.active) .schedule-time {
+  position: static;
+}

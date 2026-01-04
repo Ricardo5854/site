@@ -1,0 +1,182 @@
+/* ================================
+   4. ABA: ROADMAP
+   V2.2 - Correção do bug 'animation-property'
+   ================================ */
+
+.roadmap-timeline {
+  position: relative;
+  padding: 2rem 0;
+}
+
+/* A linha vertical central */
+.roadmap-timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 40px;
+  width: 4px;
+  height: 100%;
+  background: var(--accent-cyber);
+  box-shadow: var(--shadow-glow);
+}
+
+.roadmap-phase {
+  margin-bottom: 3rem;
+  position: relative;
+  padding-left: 100px;
+  /* Animação de entrada */
+  opacity: 0;
+  animation: fadeIn 0.5s ease forwards;
+}
+.roadmap-phase:last-child {
+  margin-bottom: 0;
+}
+
+/* Stagger (atraso) para cada fase */
+.roadmap-phase:nth-child(1) { animation-delay: 0.1s; }
+.roadmap-phase:nth-child(2) { animation-delay: 0.2s; }
+.roadmap-phase:nth-child(3) { animation-delay: 0.3s; }
+.roadmap-phase:nth-child(4) { animation-delay: 0.4s; }
+.roadmap-phase:nth-child(5) { animation-delay: 0.5s; }
+
+
+.phase-icon {
+  position: absolute;
+  left: 18px;
+  top: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent-purple);
+  border: 4px solid var(--bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: white;
+  box-shadow: var(--glow-purple);
+  z-index: 2;
+  transition: all var(--transition-normal);
+}
+.roadmap-phase.completed .phase-icon {
+  background: var(--accent-cyber);
+  box-shadow: var(--shadow-glow);
+  transform: scale(1.1);
+}
+
+.phase-content {
+  background: var(--bg-secondary);
+  border: var(--border-secondary);
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: all var(--transition-normal);
+}
+.roadmap-phase.completed .phase-content {
+  border-color: var(--accent-cyber);
+  opacity: 0.8;
+}
+
+
+.phase-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.phase-header h3 {
+  font-size: 1.5rem;
+  color: var(--accent-cyber);
+}
+
+.phase-header span {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.phase-desc {
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+.phase-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--bg-tertiary);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  border-left: 3px solid var(--accent-blue);
+  transition: all var(--transition-fast);
+}
+
+.task-checkbox {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent-cyber);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.task-item label {
+  flex: 1;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.task-item.completed {
+  border-left-color: var(--accent-cyber);
+  background: var(--bg-hover);
+}
+.task-item.completed label {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* ================================== */
+/* === ANIMAÇÕES TEMA MATRIX (Req 5) === */
+/* ================================== */
+
+/* Anima a linha central */
+body[data-theme="matrix-cyber"] .roadmap-timeline::before {
+    animation: matrixColorShift 10s infinite linear;
+    animation: background; /* Anima o background (cor sólida) */
+}
+
+/* ✅ CORREÇÃO: Aplica o pulso MANTENDO o fadeIn */
+body[data-theme="matrix-cyber"] .roadmap-phase {
+  animation: fadeIn 0.5s ease forwards,
+    matrixEnergyPulse 4s infinite ease-in-out;
+}
+/* Anima o hover do conteúdo (o .roadmap-phase já tem o fadeIn) */
+body[data-theme="matrix-cyber"] .roadmap-phase:hover .phase-content {
+    border-color: var(--accent-cyber); /* Cor inicial */
+    animation: matrixColorShift 10s infinite linear,
+               matrixEnergyPulse 2s infinite ease-in-out;
+}
+
+/* Anima os ícones, títulos e bordas de tarefa */
+body[data-theme="matrix-cyber"] .phase-icon {
+    animation: matrixColorShift 10s infinite linear;
+}
+body[data-theme="matrix-cyber"] .phase-header h3 {
+    animation: matrixColorShift 10s infinite linear;
+}
+
+/* ✅ CORREÇÃO: Remove o 'animation-property' defeituoso */
+body[data-theme="matrix-cyber"] .task-item {
+    animation: matrixColorShift 10s infinite linear;
+}
+body[data-theme="matrix-cyber"] .task-item.completed {
+    animation: matrixColorShift 10s infinite linear;
+}

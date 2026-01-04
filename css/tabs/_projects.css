@@ -1,0 +1,158 @@
+/* ================================
+   4. ABA: PROJETOS
+   - Layout de lista vertical forçado
+   V2.2 - Correção de bug de 'desaparecimento' (animation-property)
+   ================================ */
+
+/* Força um layout de lista, similar ao 'erros' */
+.projects-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  /* Remove estilos de grid antigos */
+  grid-template-columns: none;
+}
+
+/* Remove o .project-card antigo que não era expansível */
+.project-card {
+  display: none;
+}
+
+/* O .project-item é o nosso container expansível */
+.project-item {
+  background: var(--bg-tertiary);
+  border: var(--border-secondary);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all var(--transition-normal);
+  /* Animação de entrada */
+  opacity: 0;
+  animation: fadeIn 0.5s ease forwards;
+}
+
+.project-item:hover {
+  border-color: var(--border-primary); /* CORRIGIDO: Usa a variável do tema */
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.project-header {
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-hover);
+  border-bottom: var(--border-secondary);
+  cursor: pointer;
+  position: relative;
+  gap: 1rem;
+}
+
+.project-header-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.project-header h4 {
+  font-size: 1.25rem;
+  color: var(--accent-cyber);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.project-links {
+  flex-shrink: 0;
+}
+
+.project-links a {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  margin-left: 0.75rem;
+  transition: color var(--transition-fast);
+}
+
+.project-links a:hover {
+  color: var(--accent-cyber);
+}
+
+/* Corpo expansível */
+.project-body {
+  padding: 0 1.5rem;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+}
+
+.project-body.open {
+  max-height: 500px;
+  padding: 1.5rem 1.5rem;
+  border-top: 1px solid rgba(161, 161, 170, 0.1);
+}
+
+/* Seções dentro do corpo */
+.project-section {
+  margin-bottom: 1rem;
+}
+.project-section:last-child {
+  margin-bottom: 0;
+}
+
+.project-section h5 {
+  font-size: 0.9rem;
+  color: var(--accent-cyber);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+.project-section p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  word-wrap: break-word;
+}
+
+.project-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.tech-tag {
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: var(--accent-purple);
+  color: white;
+}
+
+/* ================================== */
+/* === ANIMAÇÕES TEMA MATRIX (Req 5) === */
+/* ================================== */
+
+/* ✅ CORREÇÃO: Aplica o pulso MANTENDO o fadeIn */
+body[data-theme="matrix-cyber"] .project-item {
+  animation: fadeIn 0.5s ease forwards,
+    matrixEnergyPulse 4s infinite ease-in-out;
+}
+/* ✅ CORREÇÃO: Combina as animações no hover */
+body[data-theme="matrix-cyber"] .project-item:hover {
+  border-color: var(--accent-cyber); /* Cor inicial */
+  animation: fadeIn 0.5s ease forwards,
+             matrixEnergyPulse 2s infinite ease-in-out, 
+             matrixColorShift 10s infinite linear;
+}
+
+/* Anima os textos e badges */
+body[data-theme="matrix-cyber"] .project-header h4,
+body[data-theme="matrix-cyber"] .project-section h5,
+body[data-theme="matrix-cyber"] .project-links a,
+body[data-theme="matrix-cyber"] .tech-tag {
+  animation: matrixColorShift 10s infinite linear;
+}

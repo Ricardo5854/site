@@ -1,0 +1,42 @@
+/* ================================
+   SECURITY ROADMAP PRO V6.3
+   ARQUIVO DE IMPORTAÇÃO PRINCIPAL
+   ================================ */
+
+/* 1. Fundações */
+@import url('_variables.css');
+@import url('_base.css');
+
+/* 2. Layout */
+@import url('_layout.css');
+@import url('_rias-avatar.css'); /* ✅ Avatar 3D */
+
+/* 3. Componentes */
+@import url('_components.css');
+
+/* 4. Módulos de Abas Específicas */
+@import url('tabs/_dashboard.css');
+@import url('tabs/_budget.css'); /* ✅ Finanças */
+@import url('tabs/_schedule.css');
+@import url('tabs/_pomodoro.css');
+@import url('tabs/_flashcards.css');
+@import url('tabs/_labs.css');
+@import url('tabs/_projects.css');
+@import url('tabs/_notes.css');
+@import url('tabs/_errors.css');
+@import url('tabs/_jobs.css');
+@import url('tabs/_languages.css');
+@import url('tabs/_resources.css');
+@import url('tabs/_analytics.css');
+@import url('tabs/_roadmap.css');
+@import url('tabs/_goals.css');
+@import url('tabs/_settings.css');
+@import url('tabs/_achievements.css');
+@import url('tabs/_login.css');
+@import url('tabs/_notifications.css');
+@import url('tabs/_mindmap.css');
+
+
+/* 5. Utilitários e Animações */
+@import url('_animations.css');
+@import url('_utilities.css');

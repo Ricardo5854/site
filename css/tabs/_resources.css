@@ -1,0 +1,180 @@
+/* ================================
+   4. ABA: BIBLIOTECA (RESOURCES)
+   - Layout de lista vertical forçado
+   V2.1 - Adicionado animações do tema Matrix
+   ================================ */
+
+/* Força um layout de lista, similar ao 'erros' */
+.resources-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  /* Remove estilos de grid antigos */
+  grid-template-columns: none;
+}
+
+/* Remove o .resource-card antigo que não era expansível */
+.resource-card {
+  display: none;
+}
+
+/* O .resource-item é o nosso container expansível */
+.resource-item {
+  background: var(--bg-tertiary);
+  border: var(--border-secondary);
+  border-radius: 12px;
+  margin-bottom: 0;
+  overflow: hidden;
+  transition: all var(--transition-normal);
+  /* Animação de entrada */
+  opacity: 0;
+  animation: fadeIn 0.5s ease forwards;
+}
+
+.resource-item:hover {
+  border-color: var(--border-primary); /* CORRIGIDO: Usa a variável do tema */
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.resource-header {
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-hover);
+  border-bottom: var(--border-secondary);
+  cursor: pointer;
+  position: relative;
+  gap: 1rem;
+}
+
+.resource-header-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.resource-header h4 {
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-word;
+}
+
+.resource-header-tags {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.resource-links a {
+  color: var(--text-muted);
+  font-size: 1rem;
+  transition: color var(--transition-fast);
+}
+
+.resource-links a:hover {
+  color: var(--accent-cyber);
+}
+
+/* Corpo expansível */
+.resource-body {
+  padding: 0 1.5rem;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+}
+
+.resource-body.open {
+  max-height: 500px;
+  padding: 1.5rem 1.5rem;
+  border-top: 1px solid rgba(161, 161, 170, 0.1);
+}
+
+/* Seções dentro do corpo */
+.resource-section {
+  margin-bottom: 1rem;
+}
+.resource-section:last-child {
+  margin-bottom: 0;
+}
+
+.resource-section h5 {
+  font-size: 0.9rem;
+  color: var(--accent-cyber);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+.resource-section p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  word-wrap: break-word;
+}
+
+.resource-body p a {
+  color: var(--accent-blue);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--accent-blue);
+}
+.resource-body p a:hover {
+  color: var(--accent-cyber);
+  border-bottom-style: solid;
+}
+
+/* Tags de Categoria */
+.resource-category {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.category-tag {
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--bg-primary);
+  background: var(--text-dimmed);
+}
+.category-tag.artigo {
+  background: var(--accent-blue);
+}
+.category-tag.ferramenta {
+  background: var(--accent-orange);
+}
+.category-tag.curso {
+  background: var(--accent-purple);
+}
+.category-tag.cheatsheet {
+  background: var(--accent-pink);
+}
+.category-tag.outro {
+  background: var(--text-dimmed);
+}
+
+/* ================================== */
+/* === ANIMAÇÕES TEMA MATRIX (Req 5) === */
+/* ================================== */
+
+/* ✅ CORREÇÃO: Aplica o pulso MANTENDO o fadeIn */
+body[data-theme="matrix-cyber"] .resource-item {
+  animation: fadeIn 0.5s ease forwards,
+    matrixEnergyPulse 4s infinite ease-in-out;
+}
+/* ✅ CORREÇÃO: Combina as animações no hover */
+body[data-theme="matrix-cyber"] .resource-item:hover {
+  border-color: var(--accent-cyber); /* Cor inicial */
+  animation: fadeIn 0.5s ease forwards,
+             matrixEnergyPulse 2s infinite ease-in-out, 
+             matrixColorShift 10s infinite linear;
+}
+
+/* Anima os textos e badges */
+body[data-theme="matrix-cyber"] .resource-header h4,
+body[data-theme="matrix-cyber"] .resource-section h5,
+body[data-theme="matrix-cyber"] .category-tag {
+  animation: matrixColorShift 10s infinite linear;
+}

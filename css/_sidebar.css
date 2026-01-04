@@ -1,0 +1,215 @@
+/* ================================
+   AI CHAT SIDEBAR (Modularizado e Corrigido)
+   ================================ */
+
+.ai-chat-sidebar {
+  position: fixed;
+  right: -400px;
+  top: 0;
+  width: 400px;
+  height: 100vh;
+  background: var(--gradient-dark);
+  border-left: 2px solid var(--accent-cyber);
+  box-shadow: var(--shadow-lg);
+  z-index: 2000;
+  display: flex; /* <-- IMPORTANTE */
+  flex-direction: column; /* <-- IMPORTANTE: Garante o layout vertical */
+  transition: right var(--transition-normal);
+}
+
+.ai-chat-sidebar.open {
+  right: 0;
+}
+
+.ai-chat-header {
+  padding: 1.5rem;
+  background: var(--bg-secondary);
+  border-bottom: var(--border-primary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0; /* <-- Não permite encolher */
+}
+
+.ai-chat-header h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--accent-cyber);
+  font-size: 1.1rem;
+}
+
+/* Container das mensagens (agora rola independentemente) */
+.ai-chat-messages {
+  flex: 1; /* <-- IMPORTANTE: Ocupa todo o espaço disponível */
+  overflow-y: auto; /* <-- Permite scroll SÓ nesta área */
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ai-message {
+  display: flex;
+  gap: 1rem;
+  animation: slideIn 0.3s ease;
+}
+
+.user-message {
+  justify-content: flex-end;
+}
+
+.ai-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--gradient-cyber);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  color: var(--bg-primary);
+}
+
+.user-avatar {
+  background: var(--gradient-purple);
+  color: white;
+}
+
+.ai-message-content {
+  max-width: 90%;
+  padding: 1rem;
+  background: var(--bg-tertiary);
+  border-radius: 12px;
+  border: var(--border-secondary);
+  word-wrap: break-word;
+}
+
+.ai-message-content p {
+  margin-bottom: 0.5rem;
+}
+.ai-message-content p:last-child {
+  margin-bottom: 0;
+}
+
+.user-message .ai-message-content {
+  background: var(--accent-cyber);
+  color: var(--bg-primary);
+}
+
+.ai-suggestions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.suggestion-btn {
+  padding: 0.5rem;
+  background: var(--bg-primary);
+  border: var(--border-primary);
+  border-radius: 6px;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-size: 0.85rem;
+  text-align: left;
+}
+
+.suggestion-btn:hover {
+  background: var(--accent-cyber);
+  color: var(--bg-primary);
+  border-color: var(--accent-cyber);
+}
+
+/* --- ÁREA DE INPUT CORRIGIDA --- */
+/* Este é o container GERAL do rodapé (anexos + input) */
+.ai-chat-input {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  background: var(--bg-secondary);
+  border-top: 1px solid rgba(161, 161, 170, 0.1);
+  flex-shrink: 0; /* <-- Não permite encolher (fica fixo no rodapé) */
+}
+
+/* Área dos arquivos anexados (agora visível) */
+.ai-uploaded-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px;
+  background: var(--bg-hover);
+  border: var(--border-secondary);
+  border-radius: 6px;
+  max-height: 80px;
+  overflow-y: auto;
+}
+
+.file-tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  background: rgba(0, 255, 136, 0.15);
+  border: 1px solid rgba(0, 255, 136, 0.3);
+  border-radius: 4px;
+  font-size: 12px;
+  color: var(--accent-cyber);
+  white-space: nowrap;
+}
+
+.file-tag button {
+  background: none;
+  border: none;
+  color: #ff4444;
+  cursor: pointer;
+  padding: 2px 4px;
+  font-size: 10px;
+}
+
+.file-tag button:hover {
+  color: #ff0000;
+}
+
+/* Este é o container da LINHA de input (upload, texto, enviar) */
+.ai-chat-input-container {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center; /* <-- Alinha ícones e input verticalmente */
+}
+
+.ai-chat-input-container input {
+  flex: 1; /* <-- Input de texto ocupa o espaço restante */
+  padding: 0.75rem;
+  background: var(--bg-tertiary);
+  border: var(--border-secondary);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.ai-chat-input-container input:focus {
+  outline: none;
+  border-color: var(--accent-cyber);
+}
+
+/* Botões de ícone (Upload, Enviar) */
+.ai-chat-input-container .btn-icon {
+  flex-shrink: 0; /* <-- Não encolhe ou quebra a linha */
+  width: 44px;
+  height: 44px;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

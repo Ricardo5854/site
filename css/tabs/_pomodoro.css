@@ -1,0 +1,166 @@
+/* ================================
+   4. ABA: POMODORO
+   V2.1 - Adicionado animações do tema Matrix (com correção de pulso)
+   ================================ */
+
+.pomodoro-container {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 2rem;
+}
+
+.pomodoro-timer-card {
+  background: var(--gradient-card);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 3rem;
+  border: var(--border-secondary);
+  text-align: center;
+}
+
+.timer-circle {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  margin: 0 auto 2rem;
+}
+
+.timer-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.timer-bg {
+  fill: none;
+  stroke: var(--bg-tertiary);
+  stroke-width: 10;
+}
+
+.timer-progress {
+  fill: none;
+  stroke: var(--accent-cyber);
+  stroke-width: 10;
+  stroke-linecap: round;
+  /* (2 * pi * 90) = 565 */
+  stroke-dasharray: 565;
+  stroke-dashoffset: 565;
+  transition: stroke-dashoffset 0.5s linear;
+}
+
+.timer-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.timer-display {
+  font-size: 4rem;
+  font-weight: 800;
+  color: var(--accent-cyber);
+  text-shadow: var(--glow-green);
+  font-family: "Courier New", monospace;
+}
+
+.timer-label {
+  font-size: 1.25rem;
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+}
+
+.pomodoro-controls {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.pomodoro-stats {
+  display: flex;
+  justify-content: space-around;
+  gap: 2rem;
+}
+
+.pomo-stat {
+  text-align: center;
+}
+
+.pomo-stat i {
+  font-size: 1.5rem;
+  color: var(--accent-cyber);
+  margin-bottom: 0.5rem;
+}
+
+.pomo-stat span {
+  display: block;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0.5rem 0;
+}
+
+.pomo-stat p {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.pomodoro-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.pomodoro-history {
+  max-height: 300px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.history-item {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+.history-item .time {
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-right: 0.5rem;
+}
+
+/* Responsividade específica do Pomodoro */
+@media (max-width: 1024px) {
+  .pomodoro-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================================== */
+/* === ANIMAÇÕES TEMA MATRIX (Req 5) === */
+/* ================================== */
+
+/* ✅ CORREÇÃO: Aplica o pulso ao card principal do timer */
+body[data-theme="matrix-cyber"] .pomodoro-timer-card {
+  animation: matrixEnergyPulse 4s infinite ease-in-out;
+}
+
+body[data-theme="matrix-cyber"] .timer-display {
+  animation: matrixColorShift 10s infinite linear;
+}
+
+@keyframes matrixColorShift {
+  0%   { stroke: #00ff00; }
+  50%  { stroke: #00cccc; }
+  100% { stroke: #00ff00; }
+}
+
+body[data-theme="matrix-cyber"] .timer-progress {
+  /* Aplica a animação à propriedade 'stroke' */
+  animation: matrixColorShift 10s infinite linear;
+}
+
+
+body[data-theme="matrix-cyber"] .pomo-stat i,
+body[data-theme="matrix-cyber"] .pomo-stat span {
+  animation: matrixColorShift 10s infinite linear;
+}

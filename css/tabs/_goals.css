@@ -1,0 +1,164 @@
+/* ================================
+   4. ABA: METAS (GOALS)
+   ================================ */
+
+.goals-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+/* Animação de entrada para os cards de metas */
+.goals-container .card {
+  opacity: 0;
+  animation: fadeIn 0.5s ease forwards;
+}
+.goals-container .card:nth-child(2) { animation-delay: 0.1s; }
+.goals-container .card:nth-child(3) { animation-delay: 0.2s; }
+
+
+.goal-item {
+  background: var(--bg-tertiary);
+  border: var(--border-secondary);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  position: relative;
+  transition: all var(--transition-normal);
+}
+.goal-item:last-child {
+  margin-bottom: 0;
+}
+
+.goal-item.main-goal {
+  border-left: 5px solid var(--accent-purple);
+  background: var(--bg-secondary);
+}
+
+.goal-item h4 {
+  font-size: 1.25rem;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: all var(--transition-fast);
+}
+
+.goal-item h4 input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent-cyber);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.goal-item.completed {
+  opacity: 0.6;
+}
+
+.goal-item.completed h4 {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.goal-item p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.goal-item .progress-bar-container {
+  height: 16px;
+  border-radius: 8px;
+}
+.goal-item .progress-bar-fill {
+  border-radius: 8px;
+}
+
+.goal-actions {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  gap: 0.5rem;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+.goal-item:hover .goal-actions {
+  opacity: 1;
+}
+
+.goal-actions .btn-icon {
+  width: 30px;
+  height: 30px;
+  font-size: 0.8rem;
+  background: var(--bg-secondary);
+}
+
+/* ========================================================== */
+/* === ✅ NOVA ESTRUTURA: goal-header e goal-body === */
+/* ========================================================== */
+
+/* Estrutura do cabeçalho da meta (título + ações) */
+.goal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+  position: relative;
+}
+
+.goal-header h4 {
+  flex: 1;
+  margin: 0;
+  padding-right: 3rem; /* Espaço para os botões de ação */
+}
+
+/* Corpo da meta (descrição) */
+.goal-body {
+  padding-top: 0.5rem;
+  color: var(--text-secondary);
+}
+
+.goal-body p {
+  margin: 0;
+  line-height: 1.6;
+  font-size: 0.9rem;
+}
+
+/* Ajuste dos botões de ação para ficarem no header */
+.goal-header .goal-actions {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+/* ========================================================== */
+/* === ✅ CORREÇÃO TEMA MATRIX === */
+/* ========================================================== */
+
+/* Esta regra força os itens-filho a ficarem transparentes
+   APENAS no tema matrix, revelando o blur do card-pai. */
+body[data-theme="matrix-cyber"] .goal-item,
+body[data-theme="matrix-cyber"] .goal-item.main-goal {
+  background: transparent;
+  border-color: rgba(0, 255, 136, 0.2); /* Borda opcional para visibilidade */
+}
+
+/* Garante que o texto fique visível no tema Matrix */
+body[data-theme="matrix-cyber"] .goal-header h4,
+body[data-theme="matrix-cyber"] .goal-body p {
+  color: var(--text-primary);
+  text-shadow: 0 0 8px rgba(0, 255, 136, 0.3);
+}
+
+body[data-theme="matrix-cyber"] .goal-header h4 label {
+  color: var(--text-primary);
+}
+
+body[data-theme="matrix-cyber"] .goal-item.completed .goal-header h4,
+body[data-theme="matrix-cyber"] .goal-item.completed .goal-body p {
+  color: var(--text-muted);
+  text-shadow: none;
+}

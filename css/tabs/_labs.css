@@ -1,0 +1,148 @@
+/* ================================
+   4. ABA: LABS
+   - Layout de lista vertical forçado
+   - Efeito 'Premium Glow' no hover
+   V2.3 - Correção do bug de 'desaparecimento' (animation-property)
+   ================================ */
+
+/* Força um layout de lista, similar ao 'erros' */
+.labs-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  /* Remove estilos de grid antigos */
+  grid-template-columns: none;
+}
+
+/* O item de lab individual */
+.lab-item {
+  background: var(--bg-tertiary);
+  border: var(--border-secondary);
+  border-radius: 12px;
+  margin-bottom: 0;
+  overflow: hidden;
+  transition: all var(--transition-normal);
+  /* Animação de entrada */
+  opacity: 0;
+  animation: fadeIn 0.5s ease forwards;
+}
+
+/* Efeito "Premium" no hover */
+.lab-item:hover {
+  border-color: var(--border-primary);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.lab-header {
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-hover);
+  border-bottom: var(--border-secondary);
+  cursor: pointer;
+  position: relative;
+  gap: 1rem;
+}
+
+.lab-header-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.lab-header h4 {
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lab-platform {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.lab-header-tags {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+/* Corpo expansível */
+.lab-body {
+  padding: 0 1.5rem;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+}
+
+.lab-body.open {
+  max-height: 500px;
+  padding: 1.5rem 1.5rem;
+  border-top: 1px solid rgba(161, 161, 170, 0.1);
+}
+
+/* Seções dentro do corpo */
+.lab-section {
+  margin-bottom: 1rem;
+}
+.lab-section:last-child {
+  margin-bottom: 0;
+}
+
+.lab-section h5 {
+  font-size: 0.9rem;
+  color: var(--accent-cyber);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+.lab-section p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  word-wrap: break-word;
+}
+
+.lab-body p a {
+  color: var(--accent-blue);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--accent-blue);
+}
+.lab-body p a:hover {
+  color: var(--accent-cyber);
+  border-bottom-style: solid;
+}
+
+/* Esconde a visualização de tabela antiga, se houver */
+.labs-table-container {
+  display: none;
+}
+
+/* ================================== */
+/* === ANIMAÇÕES TEMA MATRIX (Req 5) === */
+/* ================================== */
+
+/* ✅ CORREÇÃO: Aplica o pulso MANTENDO o fadeIn */
+body[data-theme="matrix-cyber"] .lab-item {
+  animation: fadeIn 0.5s ease forwards,
+    matrixEnergyPulse 4s infinite ease-in-out;
+}
+/* ✅ CORREÇÃO: Combina as animações no hover SEM 'animation-property' */
+body[data-theme="matrix-cyber"] .lab-item:hover {
+  border-color: var(--accent-cyber); /* Cor inicial */
+  /* Combina todas as animações: o fadeIn (para manter visível) + pulso rápido + mudança de cor */
+  animation: fadeIn 0.5s ease forwards,
+             matrixEnergyPulse 2s infinite ease-in-out, 
+             matrixColorShift 10s infinite linear;
+}
+
+/* Anima os textos e badges */
+body[data-theme="matrix-cyber"] .lab-header h4,
+body[data-theme="matrix-cyber"] .difficulty-badge,
+body[data-theme="matrix-cyber"] .status-badge,
+body[data-theme="matrix-cyber"] .lab-section h5 {
+  animation: matrixColorShift 10s infinite linear;
+}

@@ -1,0 +1,243 @@
+/* ================================
+   4. ABA: FLASHCARDS
+   V2.3 - Correção de bug de 'desaparecimento' (animation-property)
+   ================================ */
+
+.flashcard-review-area {
+  margin-top: 2rem;
+}
+
+.flashcard-container {
+  max-width: 600px;
+  margin: 0 auto 2rem;
+}
+
+.flashcard {
+  background: var(--bg-tertiary);
+  border: var(--border-primary);
+  border-radius: 16px;
+  padding: 3rem;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  position: relative;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+  transition: transform 0.6s;
+}
+
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.flashcard.flipped .flashcard-inner {
+  transform: rotateY(180deg);
+}
+
+.flashcard.flipped {
+  /* Isso pode ser redundante, mas garante a animação */
+  transform: rotateY(180deg);
+}
+
+.flashcard-front,
+.flashcard-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 250px;
+  padding: 2rem;
+}
+
+.flashcard-back {
+  transform: rotateY(180deg);
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--bg-tertiary);
+  border-radius: 16px;
+}
+
+.flashcard-front p,
+.flashcard-back p {
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  line-height: 1.8;
+}
+
+.flashcard-hint {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  margin-top: 1rem;
+}
+
+.review-controls {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.review-controls .btn {
+  min-width: 120px;
+  padding: 1.5rem 2rem;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.review-controls .btn i {
+  font-size: 1.5rem;
+}
+
+.review-controls .btn small {
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+.review-progress {
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent-cyber);
+}
+
+/* === CATEGORIAS DE FLASHCARDS === */
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 1rem;
+}
+
+.category-card {
+  background: var(--bg-tertiary);
+  border: var(--border-secondary);
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  /* Animação de entrada */
+  opacity: 0;
+  animation: fadeIn 0.5s ease forwards;
+}
+
+.category-card:hover {
+  border-color: var(--border-primary); 
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-glow);
+}
+
+.category-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--gradient-cyber);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--bg-primary);
+  box-shadow: var(--shadow-glow);
+}
+
+.category-name {
+  font-weight: 700;
+  color: var(--text-primary);
+  font-size: 1.1rem;
+}
+
+.category-count {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.category-actions {
+  margin-top: 0.5rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.category-actions .btn-icon {
+  width: 32px;
+  height: 32px;
+  font-size: 0.85rem;
+}
+
+/* ================================== */
+/* === ANIMAÇÕES TEMA MATRIX (Req 5) === */
+/* ================================== */
+
+/* Aplica o pulso aos stat-cards */
+body[data-theme="matrix-cyber"] #flashcards .stat-card {
+  animation: matrixEnergyPulse 4s infinite ease-in-out;
+}
+/* Anima os ícones e números dos stats (fogo, frasco, etc.) */
+body[data-theme="matrix-cyber"] #flashcards .stat-icon {
+  animation: matrixColorShift 10s infinite linear;
+}
+body[data-theme="matrix-cyber"] #flashcards .stat-number {
+  animation: matrixColorShift 10s infinite linear;
+}
+body[data-theme="matrix-cyber"] #flashcards .stat-icon i {
+  color: var(--bg-primary); /* Cor base */
+  animation: matrixColorShift 10s infinite linear reverse; /* Inverte a animação de cor */
+}
+
+/* Aplica o pulso ao card de revisão */
+body[data-theme="matrix-cyber"] .flashcard {
+  animation: matrixEnergyPulse 4s infinite ease-in-out;
+}
+
+/* ✅ CORREÇÃO: Aplica o pulso MANTENDO o fadeIn */
+body[data-theme="matrix-cyber"] .category-card {
+  animation: fadeIn 0.5s ease forwards,
+    matrixEnergyPulse 4s infinite ease-in-out;
+}
+/* ✅ CORREÇÃO: Combina as animações no hover SEM 'animation-property' */
+body[data-theme="matrix-cyber"] .category-card:hover {
+  border-color: var(--accent-cyber); /* Cor inicial */
+  animation: fadeIn 0.5s ease forwards, 
+             matrixEnergyPulse 2s infinite ease-in-out,
+             matrixColorShift 10s infinite linear;
+}
+
+
+/* Anima o texto de progresso */
+body[data-theme="matrix-cyber"] .review-progress {
+  animation: matrixColorShift 10s infinite linear;
+}
+
+/* Anima o ícone e nome da categoria */
+body[data-theme="matrix-cyber"] .category-icon {
+  animation: matrixColorShift 10s infinite linear;
+}
+body[data-theme="matrix-cyber"] .category-name {
+    animation: matrixColorShift 10s infinite linear;
+}
+body[data-theme="matrix-cyber"] .category-icon {
+  /* A cor de fundo já é animada, mas o texto interno não */
+  animation: matrixColorShift 10s infinite linear reverse; 
+}

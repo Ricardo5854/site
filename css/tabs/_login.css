@@ -1,0 +1,80 @@
+/* ================================
+   4. ABA: LOGIN
+   ================================ */
+
+.login-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem;
+  position: relative;
+  z-index: 2; /* Para ficar na frente do fundo matrix */
+}
+
+.login-box {
+  background: var(--gradient-card);
+  backdrop-filter: blur(10px);
+  border: var(--border-primary);
+  border-radius: 16px;
+  padding: 2.5rem 3rem;
+  max-width: 450px;
+  width: 100%;
+  box-shadow: var(--shadow-glow);
+  animation: fadeIn 0.5s ease;
+}
+
+.login-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--accent-cyber);
+  text-shadow: var(--glow-green);
+  margin-bottom: 1.5rem;
+}
+
+.login-intro {
+  color: var(--text-secondary);
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.login-box .form-group label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.login-box .form-input {
+  padding: 0.85rem;
+  background: var(--bg-primary); /* Fundo mais escuro para contraste */
+}
+
+.login-box .btn-primary {
+  width: 100%;
+  padding: 0.85rem;
+  font-size: 1rem;
+  margin-top: 1rem;
+}
+
+.error-message {
+  display: none; /* Escondido por padrão */
+  background: rgba(239, 68, 68, 0.1); /* Fundo vermelho */
+  border: 1px solid var(--accent-red);
+  color: var(--accent-red);
+  padding: 0.75rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.error-message.show {
+  display: block; /* Mostra quando tem erro */
+}

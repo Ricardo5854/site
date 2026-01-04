@@ -1,0 +1,213 @@
+/* ================================
+   1. BASE (Reset, Body, Scrollbar, Loading)
+   V2.1 - Correção de Layout Shift (Jitter)
+   ================================ */
+
+/* === RESET === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* === BASE === */
+html {
+  scroll-behavior: smooth;
+  /* ✅ CORREÇÃO (Req 2): Força a barra de rolagem a ficar visível, 
+     impedindo o "pulo" do layout ao expandir conteúdo. */
+  overflow-y: scroll;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui,
+    sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+::selection {
+  background: var(--accent-cyber);
+  color: var(--bg-primary);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-cyber);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-purple);
+}
+
+/* === LOADING SCREEN === */
+.loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.5s, visibility 0.5s;
+}
+
+.loading-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loading-content {
+  text-align: center;
+}
+
+.loading-logo {
+  font-size: 5rem;
+  margin-bottom: 2rem;
+  animation: pulse 2s infinite;
+}
+
+.loading-text {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent-cyber);
+  text-shadow: var(--glow-green);
+  margin-bottom: 2rem;
+}
+
+.loading-bar {
+  width: 300px;
+  height: 4px;
+  background: var(--bg-secondary);
+  border-radius: 2px;
+  overflow: hidden;
+  margin: 0 auto 1rem;
+}
+
+.loading-progress {
+  height: 100%;
+  background: var(--gradient-cyber);
+  animation: loading 1.5s ease-in-out infinite;
+}
+
+.loading-status {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+/* Animações de Loading/Pulse */
+@keyframes loading {
+  0% {
+    width: 0;
+  }
+  50% {
+    width: 100%;
+  }
+  100% {
+    width: 0;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+/* ================================
+   6. FUNDOS ANIMADOS POR TEMA (ATUALIZADO)
+   ================================ */
+
+/* --- Animação Aurora (dark-elite) --- */
+@keyframes moveAurora {
+  0% { transform: rotate(0deg) scale(1.5); }
+  50% { transform: rotate(180deg) scale(2); }
+  100% { transform: rotate(360deg) scale(1.5); }
+}
+
+/* --- Animação Ondas (blue-ocean) --- */
+@keyframes moveWaves {
+  0% { transform: translate(-10%, -10%) rotate(0deg); }
+  50% { transform: translate(10%, 5%) rotate(180deg); }
+  100% { transform: translate(-10%, -10%) rotate(360deg); }
+}
+
+/* --- Animação Pulsação (red-sentinel) --- */
+@keyframes pulseRed {
+  0% { transform: scale(1.5); opacity: 0.1; }
+  50% { transform: scale(2); opacity: 0.2; }
+  100% { transform: scale(1.5); opacity: 0.1; }
+}
+
+/* --- Pseudo-elemento de Fundo --- */
+/* (Escondido por padrão, ativado pelo data-theme) */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -2; /* Atrás do z-index: -1 do matrix */
+  background: transparent;
+  filter: blur(100px);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none; /* Garante que não bloqueia cliques */
+}
+
+/* Fundo 1: dark-elite (Aurora) */
+body[data-theme="dark-elite"]::before {
+  background: 
+    radial-gradient(circle at 20% 20%, rgba(0, 255, 136, 0.15) 0%, transparent 30%),
+    radial-gradient(circle at 80% 30%, rgba(168, 85, 247, 0.15) 0%, transparent 35%),
+    radial-gradient(circle at 60% 80%, rgba(59, 130, 246, 0.15) 0%, transparent 40%);
+  animation: moveAurora 40s linear infinite;
+  opacity: 1;
+}
+
+/* Fundo 2: blue-ocean (Ondas) */
+body[data-theme="blue-ocean"]::before {
+  background: 
+    radial-gradient(circle at 10% 30%, rgba(14, 165, 233, 0.2) 0%, transparent 30%),
+    radial-gradient(circle at 70% 70%, rgba(99, 102, 241, 0.2) 0%, transparent 35%);
+  animation: moveWaves 35s linear infinite;
+  opacity: 1;
+}
+
+/* Fundo 3: red-sentinel (Pulsação) */
+body[data-theme="red-sentinel"]::before {
+  background: 
+    radial-gradient(circle at 50% 50%, rgba(244, 63, 94, 0.2) 0%, transparent 30%),
+    radial-gradient(circle at 20% 80%, rgba(249, 115, 22, 0.15) 0%, transparent 40%);
+  animation: pulseRed 10s linear infinite;
+  opacity: 1;
+}
+
+/* ✅ Fundo 4: matrix-cyber (DESLIGADO)
+   Este tema não usa o pseudo-elemento ::before,
+   pois o canvas (matrix.js) cuidará do fundo. */
+body[data-theme="matrix-cyber"]::before {
+  opacity: 0;
+  display: none;
+}

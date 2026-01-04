@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | Security Roadmap Pro</title>
+
+    <link rel="stylesheet" href="css/styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/tabs/_login.css" />
+    <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="api-config.js" defer></script>    
+    <script src="arquivos_core_js/supabase-config.js" defer></script>
+    <script src="arquivos_core_js/auth.js" defer></script>
+    <script src="arquivos_modulos_js/matrix.js" defer></script>
+</head>
+<body style="opacity: 0; transition: opacity 0.3s;">
+    <canvas id="matrix-bg" class="matrix-background"></canvas>
+    
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-logo">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Security Roadmap Pro</h3>
+            </div>
+            
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <p class="login-intro">
+                    Olá! Por favor, faça login para acessar seu dashboard.
+                </p>
+                
+                <div id="errorMessage" class="error-message" style="display: none;"></div>
+
+                <div class="form-group">
+                    <label for="loginEmail"><i class="fas fa-envelope"></i> E-mail</label>
+                    <input type="email" id="loginEmail" class="form-input" required />
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword"><i class="fas fa-lock"></i> Senha</label>
+                    <input type="password" id="loginPassword" class="form-input" required />
+                </div>
+                
+                <button type="submit" class="btn btn-primary" id="loginButton">
+                    Entrar
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+      // Script para iniciar o fundo Matrix
+      document.addEventListener('DOMContentLoaded', () => {
+          var appData = { settings: { theme: "matrix-cyber" } }; 
+          if (typeof startMatrixBackground === 'function') {
+              startMatrixBackground();
+          }
+      });
+    </script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+/* ================================
+   4. ABA: ANALYTICS
+   V6.1 - Atualizado para Heatmap 7x24
+   ================================ */
+
+/* Grid principal (Gráficos) */
+.analytics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+/* Card de Análise da Rias e Heatmap (ocupam largura total) */
+#riasAnalyticsCard,
+#cal-heatmap-container {
+  grid-column: 1 / -1; /* Ocupa as duas colunas */
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeIn 0.5s ease forwards 0.1s; /* Animação de entrada */
+}
+
+/* Estilos para o card da Rias */
+.rias-analysis-content ul {
+  list-style: none;
+  padding-left: 0;
+}
+.rias-analysis-content li {
+  background: var(--bg-tertiary);
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  margin-bottom: 0.5rem;
+  border-left: 3px solid var(--accent-purple);
+}
+
+/* ================================== */
+/* === ✅ NOVOS ESTILOS: HEATMAP 7x24 === */
+/* ================================== */
+
+/* Container do card (definido em _components.css, mas usado aqui) */
+#cal-heatmap-container {
+  background: var(--gradient-card);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 1.5rem;
+  border: var(--border-secondary);
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-normal);
+  overflow-x: auto; /* Permite rolagem em telas pequenas */
+}
+#cal-heatmap-container:hover {
+  border-color: var(--border-primary);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Wrapper principal do heatmap 7x24 */
+.productivity-heatmap-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-width: 800px; /* Garante que não quebre em telas médias */
+}
+
+/* Grid principal (labels dos dias + células) */
+.heatmap-main-grid {
+  display: flex;
+}
+
+/* Labels dos dias (Seg, Ter, Qua...) */
+.heatmap-day-labels {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 4px; /* Mesmo gap das células */
+  padding-right: 8px; /* Espaçamento */
+}
+.heatmap-day-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  height: 15px; /* Mesmo tamanho da célula */
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* Labels das horas (00h, 03h, 06h...) */
+.heatmap-hour-labels {
+  display: grid;
+  grid-template-columns: 40px repeat(24, minmax(20px, 1fr)); /* Coluna dos dias + 24h */
+  gap: 4px; /* Mesmo gap das células */
+  margin-bottom: 4px; /* Espaço entre labels e células */
+}
+.heatmap-hour-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-align: left;
+  /* (A lógica de mostrar/esconder é feita no JS) */
+}
+
+/* Grid das células 7x24 */
+.heatmap-cells-grid {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(20px, 1fr));
+  grid-template-rows: repeat(7, 15px);
+  gap: 4px;
+  width: 100%;
+}
+
+.heatmap-cell {
+  width: 100%;
+  height: 15px;
+  background-color: var(--bg-tertiary);
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: background-color 0.3s ease;
+  
+  /* A mágica acontece aqui: 
+     --intensity é um valor CSS (0.0 a 1.0) definido pelo JS.
+     Usamos a cor --accent-cyber (verde) como cor base.
+  */
+  background-color: color-mix(in srgb, 
+    var(--bg-tertiary) calc(100% - (var(--intensity, 0) * 100%)), 
+    var(--accent-cyber)
+  );
+}
+
+.heatmap-cell:hover {
+  border-color: var(--accent-cyber);
+}
+
+/* Legenda */
+.heatmap-legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 1rem;
+  padding-right: 1rem;
+}
+
+
+/* Cards dos Gráficos (Chart.js) */
+.analytics-grid .card {
+  opacity: 0;
+  animation: fadeIn 0.5s ease forwards;
+  /* ✅ CORREÇÃO (Bug 5): Remove a altura fixa que cortava a legenda */
+  /* height: 400px; */ 
+}
+
+/* ✅ CORREÇÃO: Mantém a altura máxima no canvas para evitar o bug do layout infinito */
+.analytics-grid .card canvas {
+  max-height: 350px; 
+  width: 100%;
+}
+
+/* Stagger (atraso) para cada card de gráfico */
+.analytics-grid .card:nth-child(1) { animation-delay: 0.3s; }
+.analytics-grid .card:nth-child(2) { animation-delay: 0.4s; }
+.analytics-grid .card:nth-child(3) { animation-delay: 0.5s; }
+.analytics-grid .card:nth-child(4) { animation-delay: 0.6s; }
+
+
+@media (max-width: 1024px) {
+  .analytics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================================== */
+/* === ANIMAÇÕES TEMA MATRIX (Req 5) === */
+/* ================================== */
+
+/* Combina fadeIn + pulso para o tema Matrix */
+body[data-theme="matrix-cyber"] .analytics-grid .card,
+body[data-theme="matrix-cyber"] #riasAnalyticsCard,
+body[data-theme="matrix-cyber"] #cal-heatmap-container {
+  animation: fadeIn 0.5s ease forwards,
+             matrixEnergyPulse 4s infinite ease-in-out;
+}
+/* Adiciona animação de hover separada */
+body[data-theme="matrix-cyber"] .analytics-grid .card:hover,
+body[data-theme="matrix-cyber"] #riasAnalyticsCard:hover,
+body[data-theme="matrix-cyber"] #cal-heatmap-container:hover {
+    border-color: var(--accent-cyber); /* Cor inicial */
+    animation: fadeIn 0.5s ease forwards,
+               matrixEnergyPulse 2s infinite ease-in-out,
+               matrixColorShift 10s infinite linear;
+}
+
+/* Tema matrix para o Heatmap 7x24 */
+body[data-theme="matrix-cyber"] .heatmap-cell {
+  /* No modo matrix, a cor base já é o verde, então não precisamos da cor misturada */
+  background-color: var(--bg-tertiary);
+  opacity: calc(0.1 + var(--intensity, 0) * 0.9); /* Usa opacidade para intensidade */
+  border-color: rgba(0, 255, 136, 0.2);
+}
+
+body[data-theme="matrix-cyber"] .heatmap-cell:hover {
+  border-color: var(--accent-cyber);
+  opacity: 1;
+}
+
+body[data-theme="matrix-cyber"] .heatmap-legend .heatmap-cell {
+  opacity: calc(0.1 + var(--intensity, 0) * 0.9);
+}
+
+body[data-theme="matrix-cyber"] .graph-label, 
+body[data-theme="matrix-cyber"] .graph-domain-label,
+body[data-theme="matrix-cyber"] .heatmap-day-label,
+body[data-theme="matrix-cyber"] .heatmap-hour-label {
+  fill: var(--text-muted) !important;
+  color: var(--text-muted) !important;
+}

@@ -1,0 +1,93 @@
+/* ================================
+   5. UTILITÁRIOS E ANIMAÇÕES
+   ================================ */
+
+/* === Classes de Animação === */
+
+/* Para fade-in de itens de lista (Labs, Notas, etc.) */
+.fade-in-item {
+  opacity: 0;
+  animation: fadeIn 0.5s ease forwards;
+}
+
+/* Para o efeito de "skeleton loading" (carregamento) */
+.card-loading-skeleton {
+  background: var(--bg-tertiary);
+  border: var(--border-secondary);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  height: 80px; /* Altura de um card-header */
+  animation: skeletonPulse 1.5s infinite ease-in-out;
+}
+
+.card-loading-skeleton .skeleton-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.skeleton-title {
+  height: 20px;
+  width: 60%;
+  background: var(--bg-hover);
+  border-radius: 4px;
+}
+.skeleton-badge {
+  height: 24px;
+  width: 80px;
+  background: var(--bg-hover);
+  border-radius: 12px;
+}
+
+
+/* === Classes de Utilidade (Texto, Margem, etc.) === */
+
+.text-center {
+  text-align: center;
+}
+.text-muted {
+  color: var(--text-muted);
+}
+.text-primary {
+  color: var(--accent-cyber);
+}
+.text-danger {
+  color: var(--accent-red);
+}
+
+.mb-1 {
+  margin-bottom: 0.5rem;
+}
+.mb-2 {
+  margin-bottom: 1rem;
+}
+.mb-3 {
+  margin-bottom: 1.5rem;
+}
+
+.mt-1 {
+  margin-top: 0.5rem;
+}
+.mt-2 {
+  margin-top: 1rem;
+}
+.mt-3 {
+  margin-top: 1.5rem;
+}
+
+/* Usado para esconder formulários */
+.hidden {
+  display: none !important;
+}
+
+/* Fix menu deslizante (estava no legacy) */
+.sliding-menu {
+  transition: transform 0.3s ease-out !important;
+}
+.sliding-menu.hidden {
+  transform: translateY(100%) !important;
+}
+.sliding-menu.visible {
+  transform: translateY(0) !important;
+}

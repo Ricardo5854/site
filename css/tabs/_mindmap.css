@@ -1,0 +1,52 @@
+/* ================================
+   4. ABA: MIND MAP (NOVO)
+   ================================ */
+
+/* Container principal da aba */
+.mindmap-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Container do gráfico (onde o vis.js vai desenhar) */
+#mindmapGraph {
+  width: 100%;
+  height: 600px; /* Altura padrão para o gráfico */
+  background: var(--bg-primary);
+  border: 1px solid var(--border-secondary);
+  border-radius: 12px;
+}
+
+/* Estilização do card de busca */
+.mindmap-controls .form-input {
+  max-width: 400px;
+}
+
+/* Tema Matrix para o gráfico */
+body[data-theme="matrix-cyber"] #mindmapGraph {
+  border-color: var(--border-primary);
+  animation: matrixEnergyPulse 4s infinite ease-in-out;
+}
+
+/* Estilização dos 'Nós' (Nodes) do Vis.js (será aplicado via JS) */
+/* (Não é CSS direto, mas é como o mindmap.js vai estilizá-los) */
+
+/*
+  .vis-network, .vis-network * {
+    -moz-user-select: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+  .vis-network .vis-button {
+    background-image: none !important; 
+    color: var(--text-primary) !important;
+    background-color: var(--bg-tertiary) !important;
+    border: 1px solid var(--border-primary) !important;
+  }
+  .vis-network .vis-button:hover {
+    background-color: var(--bg-hover) !important;
+    box-shadow: var(--shadow-glow) !important;
+  }
+*/

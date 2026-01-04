@@ -1,0 +1,605 @@
+/* ================================
+   3. COMPONENTES (Botões, Cards, Forms, Modal, Toast)
+   V2.1 - Correção de Vazamento de Tema + Animações de Título
+   V2.2 - ADICIONADO POPUP DE SELEÇÃO DE TEXTO (FEATURE #11)
+   ================================ */
+
+/* === BUTTONS === */
+.btn {
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--accent-cyber);
+  color: var(--bg-primary);
+}
+
+.btn-primary:hover {
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  border: var(--border-primary);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-hover);
+  border-color: var(--accent-cyber);
+}
+
+.btn-secondary.active {
+  background: var(--accent-cyber);
+  color: var(--bg-primary);
+}
+
+.btn-success {
+  background: var(--accent-cyber);
+  color: var(--bg-primary);
+}
+
+.btn-danger {
+  background: var(--accent-red);
+  color: white;
+}
+
+.btn-warning {
+  background: var(--accent-orange);
+  color: var(--bg-primary);
+}
+
+.btn-lg {
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+}
+
+.btn-sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Botão de Ícone (usado no header e cards) */
+.btn-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: var(--border-primary);
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.btn-icon:hover {
+  background: var(--accent-cyber);
+  color: var(--bg-primary);
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-2px);
+}
+
+/* Badge de Notificação (usado no .btn-icon do header) */
+.notification-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: var(--accent-red);
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.15rem 0.4rem;
+  border-radius: 10px;
+  min-width: 18px;
+  text-align: center;
+}
+
+/* === CARDS (Genérico) === */
+.card {
+  background: var(--gradient-card);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  border: var(--border-secondary);
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-normal);
+}
+
+/* ✅ CORREÇÃO (Req 2): Hover global agora usa a variável de borda do tema */
+.card:hover {
+  border-color: var(--border-primary);
+  box-shadow: var(--shadow-lg);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: var(--border-secondary);
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.card-header h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent-cyber);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* === FORM ELEMENTS === */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  padding: 0.75rem;
+  background: var(--bg-tertiary);
+  border: var(--border-secondary);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-family: "Inter", sans-serif;
+  transition: all var(--transition-fast);
+}
+
+.form-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--accent-cyber);
+  box-shadow: 0 0 0 3px rgba(0, 255, 136, 0.1), var(--shadow-glow);
+}
+
+/* Formulários Inline (usados em todas as abas) */
+.inline-form {
+  margin-bottom: 2rem;
+  border: var(--border-primary);
+  /* Começa oculto, animação de entrada */
+  max-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  opacity: 0;
+  overflow: hidden;
+  margin-bottom: 0;
+  transition: all var(--transition-slow);
+}
+.inline-form.open {
+  max-height: 1000px; /* ou altura suficiente */
+  opacity: 1;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.inline-form .card-header {
+  margin-bottom: 1.5rem;
+}
+.btn-close-form {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+}
+.btn-close-form:hover {
+  color: var(--accent-red);
+  background: none;
+  box-shadow: none;
+  transform: none;
+}
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.form-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: var(--accent-cyber);
+}
+
+/* === MODAL (Genérico) === */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(10, 10, 15, 0.95);
+  display: none; /* Controlado por JS */
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  padding: 2rem;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+.modal.open {
+  display: flex;
+  opacity: 1;
+}
+
+.modal-content {
+  background: var(--gradient-card);
+  backdrop-filter: blur(10px);
+  border: var(--border-primary);
+  border-radius: 16px;
+  padding: 2rem;
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  animation: slideIn 0.3s ease; /* Animação de _animations.css */
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: var(--border-secondary);
+}
+
+.modal-header h2 {
+  color: var(--accent-cyber);
+  font-size: 1.5rem;
+}
+
+.modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: var(--bg-tertiary);
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.modal-close:hover {
+  background: var(--accent-red);
+  color: white;
+}
+
+.modal-body {
+  margin-bottom: 1.5rem;
+}
+
+.modal-footer {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+}
+
+/* === TOAST === */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 15px 20px;
+  background: #333;
+  color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 10000;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.3s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toast.success {
+  background: linear-gradient(135deg, #00ff88, #00cc6a);
+  border-left: 4px solid var(--bg-primary);
+  box-shadow: var(--shadow-glow);
+}
+
+.toast.error {
+  background: linear-gradient(135deg, #ff4444, #cc0000);
+  border-left: 4px solid var(--bg-primary);
+}
+
+.toast.info {
+  background: linear-gradient(135deg, #4488ff, #0044cc);
+  border-left: 4px solid var(--bg-primary);
+}
+
+.toast.warning {
+  background: linear-gradient(135deg, #ffaa00, #ff8800);
+  border-left: 4px solid var(--bg-primary);
+}
+
+/* === BADGES (Status, Difficulty) === */
+.status-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+.status-badge.completo {
+  background: rgba(0, 255, 136, 0.1);
+  color: var(--accent-cyber);
+}
+
+.status-badge.cursando {
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--accent-blue);
+}
+
+.status-badge.pendente {
+  background: rgba(245, 158, 11, 0.1);
+  color: var(--accent-orange);
+}
+
+.status-badge.aplicado {
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--accent-blue);
+}
+.status-badge.teste-técnico,
+.status-badge.entrevista-rh,
+.status-badge.entrevista-técnica {
+  background: rgba(245, 158, 11, 0.1);
+  color: var(--accent-orange);
+}
+.status-badge.aguardando {
+  background: rgba(236, 72, 153, 0.1);
+  color: var(--accent-pink);
+}
+.status-badge.rejeitado {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--accent-red);
+}
+.status-badge.oferta-recebida-🎉 {
+  background: rgba(0, 255, 136, 0.1);
+  color: var(--accent-cyber);
+  animation: pulseGlow 2s infinite; /* Animação de _animations.css */
+}
+
+.difficulty-badge {
+  font-weight: 700;
+}
+.difficulty-badge.Fácil {
+  color: var(--accent-cyber);
+}
+.difficulty-badge.Médio {
+  color: var(--accent-orange);
+}
+.difficulty-badge.Difícil {
+  color: var(--accent-red);
+}
+.difficulty-badge.Insano {
+  color: var(--accent-purple);
+}
+
+/* === DATA TABLE (Usado em Analytics, etc.) === */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table th,
+.data-table td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(161, 161, 170, 0.1);
+  white-space: nowrap;
+}
+
+.data-table th {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  position: sticky;
+  top: 0;
+  background: var(--bg-secondary);
+  z-index: 1;
+}
+
+.data-table td {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+.data-table td:nth-child(1) {
+  white-space: normal;
+  min-width: 200px;
+}
+
+.data-table tbody tr {
+  transition: background var(--transition-fast);
+}
+
+.data-table tbody tr:hover {
+  background: var(--bg-hover);
+}
+
+.data-table .actions {
+  display: flex;
+  gap: 0.5rem;
+}
+.data-table .actions .btn-icon {
+  width: 30px;
+  height: 30px;
+  font-size: 0.8rem;
+}
+
+.table-filters {
+  display: flex;
+  gap: 1rem;
+}
+.table-filters .form-select {
+  min-width: 180px;
+  padding: 0.5rem;
+  font-size: 0.85rem;
+}
+
+/* ================================== */
+/* === ANIMAÇÕES TEMA MATRIX (Req 5) === */
+/* ================================== */
+
+/* Pulso de energia nos cards */
+body[data-theme="matrix-cyber"] .card,
+body[data-theme="matrix-cyber"] .modal-content {
+  animation: fadeIn 0.5s ease forwards, matrixEnergyPulse 4s infinite ease-in-out;
+}
+
+/* Animação de cor no hover do card */
+body[data-theme="matrix-cyber"] .card:hover {
+  border-color: var(--accent-cyber); /* Cor inicial */
+  animation: fadeIn 0.5s ease forwards, matrixColorShift 10s infinite linear,
+    matrixEnergyPulse 4s infinite ease-in-out;
+}
+
+/* Animação nos botões primários e de sucesso */
+body[data-theme="matrix-cyber"] .btn-primary,
+body[data-theme="matrix-cyber"] .btn-success {
+  animation: matrixEnergyPulse 4s infinite ease-in-out;
+}
+body[data-theme="matrix-cyber"] .btn-primary:hover,
+body[data-theme="matrix-cyber"] .btn-success:hover {
+  animation: matrixEnergyPulse 2s infinite ease-in-out; /* Pulso mais rápido no hover */
+}
+
+/* Animação nos botões secundários (no hover) */
+body[data-theme="matrix-cyber"] .btn-secondary:hover,
+body[data-theme="matrix-cyber"] .btn-icon:hover {
+  border-color: var(--accent-cyber); /* Cor inicial */
+  animation: matrixColorShift 10s infinite linear;
+}
+
+/* Animação no foco dos formulários */
+body[data-theme="matrix-cyber"] .form-input:focus,
+body[data-theme="matrix-cyber"] .form-select:focus,
+body[data-theme="matrix-cyber"] .form-textarea:focus {
+  border-color: var(--accent-cyber); /* Cor inicial */
+  animation: matrixColorShift 10s infinite linear;
+  box-shadow: 0 0 10px rgba(0, 255, 136, 0.2); /* Sombra inicial */
+  animation: matrixColorShift 10s infinite linear,
+    matrixEnergyPulse 4s infinite ease-in-out;
+}
+
+/* Animação no Toast de sucesso */
+body[data-theme="matrix-cyber"] .toast.success {
+  animation: matrixEnergyPulse 4s infinite ease-in-out;
+}
+
+/* ✅ NOVO (Req 1): Anima os títulos dos cards e seus ícones */
+body[data-theme="matrix-cyber"] .card-header h3 {
+  animation: matrixColorShift 10s infinite linear;
+}
+body[data-theme="matrix-cyber"] .card-header h3 i {
+  color: var(--accent-cyber); /* Garante que o ícone tenha a cor base */
+  animation: matrixColorShift 10s infinite linear;
+}
+
+/* ✅ NOVO (Req 1): Anima os ícones dos botões */
+body[data-theme="matrix-cyber"] .btn i {
+  color: var(--bg-primary); /* Cor base para ícones em botões primários */
+  animation: matrixColorShift 10s infinite linear;
+}
+body[data-theme="matrix-cyber"] .btn-secondary i,
+body[data-theme="matrix-cyber"] .btn-icon i {
+  color: var(--text-primary); /* Cor base para ícones em botões secundários */
+  animation: matrixColorShift 10s infinite linear;
+}
+/* No hover, o ícone deve inverter */
+body[data-theme="matrix-cyber"] .btn-secondary:hover i,
+body[data-theme="matrix-cyber"] .btn-icon:hover i {
+  color: var(--bg-primary);
+  animation: matrixColorShift 10s infinite linear;
+}
+
+/* ================================================ */
+/* === ✅ INÍCIO: NOVOS ESTILOS (FEATURE #11) === */
+/* ================================================ */
+
+.text-selection-popup {
+  position: absolute;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  border-radius: 8px;
+  padding: 0.5rem;
+  z-index: 10001; /* Acima de tudo, exceto modais */
+  box-shadow: var(--shadow-lg);
+  
+  /* Estado inicial (escondido) */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(5px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+.text-selection-popup.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.text-selection-popup .btn-sm {
+  padding: 0.5rem 0.75rem;
+}

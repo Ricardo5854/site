@@ -1,0 +1,115 @@
+/* ================================
+   4. ABA: CONQUISTAS (ACHIEVEMENTS)
+   - RECRIA o layout de grid (Corrigindo o bug visual)
+   V2.1 - Adicionado animações do tema Matrix
+   ================================ */
+
+/* Define o grid (usado no Dashboard e na aba Conquistas) */
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 1rem;
+}
+
+/* Estilo para a página completa (grid maior) */
+.achievements-grid.full-list {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+.achievement-item {
+  padding: 1rem;
+  background: var(--bg-tertiary);
+  border-radius: 8px;
+  border: var(--border-secondary);
+  text-align: center;
+  transition: all var(--transition-normal);
+  cursor: help;
+  position: relative; /* Para o badge 'Nova' */
+  /* Animação de entrada */
+  opacity: 0;
+  animation: fadeIn 0.5s ease forwards;
+}
+
+.achievement-item:hover {
+  border-color: var(--border-primary); /* CORRIGIDO: Usa a variável do tema */
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-glow);
+}
+
+.achievement-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.achievement-name {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.achievement-desc {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Estilo para Conquista Bloqueada */
+.achievement-item.locked {
+  opacity: 0.4;
+  filter: grayscale(1);
+}
+.achievement-item.locked:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--border-secondary);
+}
+
+/* Badges (para a página completa) */
+.unlocked-badge {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  background: var(--accent-cyber);
+  color: var(--bg-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 12px;
+}
+
+.new-achievement-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: var(--accent-pink);
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  animation: pulse 1.5s infinite;
+}
+
+/* ================================== */
+/* === ANIMAÇÕES TEMA MATRIX (Req 5) === */
+/* ================================== */
+
+/* ✅ CORREÇÃO: Aplica o pulso MANTENDO o fadeIn */
+body[data-theme="matrix-cyber"] .achievement-item {
+  animation: fadeIn 0.5s ease forwards,
+    matrixEnergyPulse 4s infinite ease-in-out;
+}
+/* ✅ CORREÇÃO: Combina as animações no hover */
+body[data-theme="matrix-cyber"] .achievement-item:hover {
+  border-color: var(--accent-cyber); /* Cor inicial */
+  animation: fadeIn 0.5s ease forwards,
+             matrixEnergyPulse 2s infinite ease-in-out, 
+             matrixColorShift 10s infinite linear;
+}
+
+/* Anima os textos e badges */
+body[data-theme="matrix-cyber"] .achievement-icon,
+body[data-theme="matrix-cyber"] .achievement-name,
+body[data-theme="matrix-cyber"] .unlocked-badge,
+body[data-theme="matrix-cyber"] .new-achievement-badge {
+  animation: matrixColorShift 10s infinite linear;
+}
